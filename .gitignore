@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next
+/.next/
+/out/
+/build
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env
+.env*.local
+.env
+
+# uploads (keep folder via .gitkeep)
+/public/uploads/items/*
+!/public/uploads/items/.gitkeep
+
+# types
+next-env.d.ts
+
+# legacy supabase local dev (no longer required)
+/supabase/.branches
+/supabase/.temp

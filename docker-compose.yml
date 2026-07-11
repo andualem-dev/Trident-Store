@@ -1,0 +1,22 @@
+# Plain PostgreSQL only — no Supabase Auth/Storage/Realtime stack.
+services:
+  db:
+    image: postgres:16
+    container_name: trident-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: trident
+      POSTGRES_PASSWORD: trident
+      POSTGRES_DB: trident_stores
+    ports:
+      - "5433:5432"
+    volumes:
+      - trident_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trident -d trident_stores"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  trident_pgdata:
